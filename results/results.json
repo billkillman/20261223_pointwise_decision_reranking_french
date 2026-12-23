@@ -1,0 +1,149 @@
+{
+ "primary_metric": "ndcg_at_10",
+ "direction": "max",
+ "metric_labels": {
+  "ndcg_at_10": "nDCG@10 (0-100)",
+  "mrr_at_10": "MRR@10 (0-100)",
+  "recall_at_30": "Rappel@30 des candidats (%)",
+  "paired_ndcg_delta_ci": "Gain apparié de nDCG@10 sur BM25 seul (points)",
+  "seconds_per_1000_pairs": "Temps de notation (s / 1 000 paires)"
+ },
+ "dataset": {
+  "name": "mteb/MIRACLRetrievalHardNegatives",
+  "config": "fr-queries / fr-corpus / fr-qrels",
+  "split": "dev",
+  "n_examples": 150
+ },
+ "approaches": [
+  {
+   "name": "BM25 seul (plancher)",
+   "role": "reference",
+   "metrics": {
+    "ndcg_at_10": 11.795189216416311,
+    "mrr_at_10": 12.873015873015872,
+    "recall_at_30": 30.644444444444442,
+    "paired_ndcg_delta_ci": null,
+    "seconds_per_1000_pairs": null
+   },
+   "ci95": {
+    "ndcg_at_10": [
+     8.59380814802644,
+     15.480597577289391
+    ],
+    "mrr_at_10": [
+     8.898941798941799,
+     17.51269841269841
+    ],
+    "recall_at_30": [
+     25.177777777777774,
+     36.977777777777774
+    ]
+   },
+   "latency_ms": {
+    "p50": 6.97,
+    "p95": 8.8
+   },
+   "notes": "Premier étage seul, sans reranking. 150 requêtes, top-30 BM25, passages coupés à 256 jetons (3.2 % coupés) ; empreinte des requêtes b36d103276422514"
+  },
+  {
+   "name": "Cross-encodeur (bge-reranker-v2-m3)",
+   "role": "reference",
+   "metrics": {
+    "ndcg_at_10": 29.360633614860927,
+    "mrr_at_10": 39.55555555555555,
+    "recall_at_30": 30.644444444444442,
+    "paired_ndcg_delta_ci": 17.56544439844461,
+    "seconds_per_1000_pairs": 43.282491126444675
+   },
+   "ci95": {
+    "ndcg_at_10": [
+     23.63393420608425,
+     35.13861760224948
+    ],
+    "mrr_at_10": [
+     32.0,
+     46.77777777777777
+    ],
+    "recall_at_30": [
+     25.177777777777774,
+     36.977777777777774
+    ],
+    "paired_ndcg_delta_ci": [
+     13.205493860712394,
+     21.905037382865792
+    ]
+   },
+   "latency_ms": {
+    "p50": 1426.43,
+    "p95": 1497.66
+   },
+   "notes": "150 requêtes, top-30 BM25, passages coupés à 256 jetons (3.2 % coupés) ; empreinte des requêtes b36d103276422514 ; contrôle positif réussi"
+  },
+  {
+   "name": "LLM oui/non pointwise",
+   "role": "new",
+   "metrics": {
+    "ndcg_at_10": 17.921895460900725,
+    "mrr_at_10": 20.44867724867725,
+    "recall_at_30": 30.644444444444442,
+    "paired_ndcg_delta_ci": 6.126706244484414,
+    "seconds_per_1000_pairs": 55.64503090488881
+   },
+   "ci95": {
+    "ndcg_at_10": [
+     13.712990784203312,
+     22.06612477507885
+    ],
+    "mrr_at_10": [
+     15.248941798941798,
+     25.74153439153439
+    ],
+    "recall_at_30": [
+     25.177777777777774,
+     36.977777777777774
+    ],
+    "paired_ndcg_delta_ci": [
+     2.1672597237276467,
+     9.881674401414253
+    ]
+   },
+   "latency_ms": {
+    "p50": 1678.79,
+    "p95": 2062.57
+   },
+   "notes": "modèle=Qwen/Qwen3-1.7B, révision=70d244cc86ccca08cf5af4e1e306ecf908b1ad5e, précision=torch.float16, matériel=cuda, attention=sdpa, transformers=5.24.1, torch=2.14.1+cu130 ; sorties illisibles 0.0 % ; contrôle positif réussi ; 150 requêtes, top-30 BM25, passages coupés à 256 jetons (3.2 % coupés) ; empreinte des requêtes b36d103276422514"
+  }
+ ],
+ "phase": "public",
+ "scale": "full",
+ "seed": 42,
+ "date": "2026-12-23T02:40:49+00:00",
+ "environment": {
+  "python": "3.13.18",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": 2,
+  "ram_gb": 12.7,
+  "device": "cuda",
+  "gpu": {
+   "name": "Tesla T4",
+   "memory_gb": 14.6
+  },
+  "scale": "full",
+  "versions": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "datasets": "5.0.1",
+   "sentence-transformers": "5.7.0",
+   "scikit-learn": "1.6.1",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "openai": "2.54.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
